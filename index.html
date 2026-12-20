@@ -8,7 +8,11 @@
     <meta name="theme-color" content="#101216">
     <meta name="description" content="Centro oficial de documentación y artículos de Salamanca RP.">
 
-    <title>Centro de Documentación | Salamanca RP</title>
+    <title>Documentación Oficial | Salamanca RP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
@@ -18,17 +22,13 @@
 
     <div class="aplicacion">
 
-        <!-- ========================================= -->
-        <!-- MENÚ LATERAL                              -->
-        <!-- ========================================= -->
-
         <aside class="menu-lateral">
 
             <div class="menu-marca">
 
                 <div class="marca-escudo">
-    <img src="./imagenes/logo.png" alt="Logo Salamanca RP">
-</div>
+                    <img src="./imagenes/logo.png" alt="Salamanca RP">
+                </div>
 
                 <div class="marca-informacion">
                     <strong>SALAMANCA RP</strong>
@@ -37,98 +37,107 @@
 
             </div>
 
-            <nav class="navegacion">
+            <div class="menu-contenido">
 
-                <span class="navegacion-titulo">GENERAL</span>
+                <nav class="navegacion">
 
-                <a href="#" class="navegacion-enlace activo">
-                    <span class="navegacion-icono">⌂</span>
-                    Inicio
-                </a>
+                    <span class="navegacion-titulo">ESPACIO DE TRABAJO</span>
 
-                <a href="#listaArticulos" class="navegacion-enlace">
-                    <span class="navegacion-icono">▤</span>
-                    Todos los artículos
-                </a>
+                    <a href="#" class="navegacion-enlace activo">
+                        <span class="navegacion-icono">⌂</span>
+                        Inicio
+                    </a>
 
-                <div class="navegacion-separador"></div>
+                    <a href="#listaArticulos" class="navegacion-enlace">
+                        <span class="navegacion-icono">▤</span>
+                        Todos los artículos
+                    </a>
 
-                <span class="navegacion-titulo">CATEGORÍAS</span>
+                    <div class="navegacion-separador"></div>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Tráfico">
-                    <span class="navegacion-icono">▣</span>
-                    Tráfico
-                </button>
+                    <span class="navegacion-titulo">CATEGORÍAS DOCUMENTALES</span>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Orden Público">
-                    <span class="navegacion-icono">♜</span>
-                    Orden Público
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Tráfico">
+                        <span class="navegacion-icono">▣</span>
+                        Tráfico
+                    </button>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Robos y Asaltos">
-                    <span class="navegacion-icono">◈</span>
-                    Robos y Asaltos
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Orden Público">
+                        <span class="navegacion-icono">♜</span>
+                        Orden Público
+                    </button>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Integridad Personal">
-                    <span class="navegacion-icono">♙</span>
-                    Integridad Personal
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Robos y Asaltos">
+                        <span class="navegacion-icono">◈</span>
+                        Robos y Asaltos
+                    </button>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Armas y Objetos">
-                    <span class="navegacion-icono">⚒</span>
-                    Armas y Objetos
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Integridad Personal">
+                        <span class="navegacion-icono">♙</span>
+                        Integridad Personal
+                    </button>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Divisas y Patrimonio">
-                    <span class="navegacion-icono">▤</span>
-                    Divisas y Patrimonio
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Armas y Objetos">
+                        <span class="navegacion-icono">⚒</span>
+                        Armas y Objetos
+                    </button>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Salud Pública">
-                    <span class="navegacion-icono">✚</span>
-                    Salud Pública
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Divisas y Patrimonio">
+                        <span class="navegacion-icono">▤</span>
+                        Divisas y Patrimonio
+                    </button>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Documentación y Licencias">
-                    <span class="navegacion-icono">▣</span>
-                    Documentación y Licencias
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Salud Pública">
+                        <span class="navegacion-icono">✚</span>
+                        Salud Pública
+                    </button>
 
-                <button class="navegacion-enlace categoria-enlace" data-categoria="Administración y Autoridad">
-                    <span class="navegacion-icono">♜</span>
-                    Administración y Autoridad
-                </button>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Documentación y Licencias">
+                        <span class="navegacion-icono">▣</span>
+                        Documentación y Licencias
+                    </button>
 
-            </nav>
+                    <button class="navegacion-enlace categoria-enlace" data-categoria="Administración y Autoridad">
+                        <span class="navegacion-icono">♜</span>
+                        Administración y Autoridad
+                    </button>
 
-            <div class="menu-estadisticas">
-
-                <span class="estadisticas-icono">ⓘ</span>
-
-                <div>
-                    <small>TOTAL DE ARTÍCULOS</small>
-                    <strong>241</strong>
-                </div>
+                </nav>
 
             </div>
 
-            <div class="menu-pie">
-                SALAMANCA RP · 2026
+            <div class="menu-informacion">
+
+                <div class="menu-estadisticas">
+
+                    <span class="estadisticas-icono">▤</span>
+
+                    <div>
+                        <small>ARTÍCULOS REGISTRADOS</small>
+                        <strong>241</strong>
+                    </div>
+
+                </div>
+
+                <div class="menu-pie">
+                    <span class="estado-indicador"></span>
+                    SISTEMA DOCUMENTAL · 2026
+                </div>
+
             </div>
 
         </aside>
 
 
-        <!-- ========================================= -->
-        <!-- CONTENIDO PRINCIPAL                       -->
-        <!-- ========================================= -->
-
         <div class="contenido-principal">
 
-            <!-- BARRA SUPERIOR -->
-
             <header class="barra-superior">
+
+                <div class="barra-contexto">
+                    <span class="contexto-superior">SALAMANCA RP</span>
+                    <span class="contexto-separador">/</span>
+                    <span class="contexto-actual">Centro documental</span>
+                </div>
 
                 <div class="buscador-superior">
 
@@ -137,25 +146,26 @@
                     <input
                         type="search"
                         id="buscador"
-                        placeholder="Buscar artículo por código, nombre o descripción..."
+                        placeholder="Buscar por código, nombre o descripción..."
                         autocomplete="off"
+                        aria-label="Buscar artículos"
                     >
 
-                    <span class="buscador-atajo">SALAMANCA RP</span>
+                    <span class="buscador-atajo">BUSCAR</span>
 
                 </div>
 
                 <div class="barra-derecha">
 
-                    <span class="barra-separador"></span>
-
                     <div class="identidad-servidor">
+
                         <span class="identidad-icono">SRP</span>
 
                         <div>
                             <strong>Salamanca RP</strong>
-                            <small>Comunidad oficial</small>
+                            <small>Portal oficial</small>
                         </div>
+
                     </div>
 
                 </div>
@@ -163,80 +173,173 @@
             </header>
 
 
-            <!-- CONTENIDO -->
-
             <main class="contenido">
 
-                <!-- PORTADA -->
+                <section class="encabezado-panel">
+
+                    <div>
+                        <span class="seccion-superior">PANEL GENERAL</span>
+
+                        <h1>
+                            Centro de <span>documentación</span>
+                        </h1>
+
+                        <p>
+                            Gestiona y consulta la documentación oficial,
+                            los artículos y las sanciones de Salamanca RP.
+                        </p>
+                    </div>
+
+                    <div class="estado-plataforma">
+                        <span class="estado-indicador"></span>
+                        CATÁLOGO DISPONIBLE
+                    </div>
+
+                </section>
+
 
                 <section class="portada con-imagen">
 
                     <div class="portada-contenido">
 
                         <span class="portada-etiqueta">
-                            CENTRO DE DOCUMENTACIÓN
+                            DOCUMENTACIÓN INSTITUCIONAL
                         </span>
 
-                        <h1>
-                            Código de <span>Artículos</span>
-                        </h1>
+                        <h2>
+                            Toda la normativa.<br>
+                            <span>En un solo lugar.</span>
+                        </h2>
 
                         <p>
-                            Consulta toda la normativa, infracciones y sanciones
-                            de Salamanca RP desde un único lugar.
+                            Accede al catálogo oficial de artículos,
+                            consulta infracciones y revisa sus correspondientes
+                            sanciones de forma rápida y organizada.
                         </p>
 
                         <a href="#listaArticulos" class="portada-boton">
-                            ▤ &nbsp; Acceder a todos los artículos
-                            <span>→</span>
+                            <span>▤</span>
+                            CONSULTAR CATÁLOGO
+                            <span class="portada-flecha">→</span>
                         </a>
 
                     </div>
 
                     <div class="portada-decoracion">
-                        SALAMANCA
+                        <span>SRP</span>
+                        <small>SALAMANCA RP</small>
                     </div>
 
                 </section>
 
 
-                <!-- FILTROS -->
+                <section class="panel-indicadores">
 
-                <section class="zona-filtros">
+                    <article class="indicador-tarjeta">
 
-                    <div class="filtro-grupo">
+                        <div class="indicador-cabecera">
+                            <span class="indicador-icono">▤</span>
+                            <span class="indicador-etiqueta">DOCUMENTACIÓN</span>
+                        </div>
 
-                        <span class="filtro-icono">▽</span>
+                        <strong class="indicador-valor">241</strong>
 
-                        <label for="filtroCategoria">
-                            Categoría:
-                        </label>
+                        <span class="indicador-descripcion">
+                            Artículos registrados
+                        </span>
 
-                        <select id="filtroCategoria">
-                            <option value="todas">Todas las categorías</option>
-                        </select>
+                    </article>
 
-                    </div>
+                    <article class="indicador-tarjeta">
 
-                    <span class="filtros-separador"></span>
+                        <div class="indicador-cabecera">
+                            <span class="indicador-icono">▦</span>
+                            <span class="indicador-etiqueta">ORGANIZACIÓN</span>
+                        </div>
 
-                    <label class="filtro-inactivos">
-                        <input type="checkbox" id="mostrarInactivos">
-                        Mostrar artículos inactivos
-                    </label>
+                        <strong class="indicador-valor">09</strong>
 
-                    <button
-                        type="button"
-                        class="boton-limpiar"
-                        id="limpiarFiltros"
-                    >
-                        ↻ &nbsp; Limpiar filtros
-                    </button>
+                        <span class="indicador-descripcion">
+                            Categorías documentales
+                        </span>
+
+                    </article>
+
+                    <article class="indicador-tarjeta">
+
+                        <div class="indicador-cabecera">
+                            <span class="indicador-icono">✓</span>
+                            <span class="indicador-etiqueta">PLATAFORMA</span>
+                        </div>
+
+                        <strong class="indicador-valor">ACTIVO</strong>
+
+                        <span class="indicador-descripcion">
+                            Catálogo disponible
+                        </span>
+
+                    </article>
 
                 </section>
 
 
-                <!-- RESULTADOS -->
+                <section class="accesos-seccion">
+
+                    <div class="seccion-cabecera">
+
+                        <div>
+                            <span class="resultados-etiqueta">NAVEGACIÓN</span>
+                            <h2>Accesos rápidos</h2>
+                            <p>Encuentra rápidamente la documentación que necesitas.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="accesos-grid">
+
+                        <a href="#listaArticulos" class="acceso-tarjeta">
+
+                            <span class="acceso-icono">▤</span>
+
+                            <div>
+                                <strong>Todos los artículos</strong>
+                                <small>Consultar el catálogo completo</small>
+                            </div>
+
+                            <span class="acceso-flecha">→</span>
+
+                        </a>
+
+                        <button type="button" class="acceso-tarjeta" data-categoria="Tráfico">
+
+                            <span class="acceso-icono">▣</span>
+
+                            <div>
+                                <strong>Tráfico</strong>
+                                <small>Infracciones de circulación</small>
+                            </div>
+
+                            <span class="acceso-flecha">→</span>
+
+                        </button>
+
+                        <button type="button" class="acceso-tarjeta" data-categoria="Orden Público">
+
+                            <span class="acceso-icono">♜</span>
+
+                            <div>
+                                <strong>Orden público</strong>
+                                <small>Normativa de orden público</small>
+                            </div>
+
+                            <span class="acceso-flecha">→</span>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
 
                 <section class="resultados-seccion" id="listaCatalogo">
 
@@ -244,10 +347,10 @@
 
                         <div>
                             <span class="resultados-etiqueta">
-                                DOCUMENTACIÓN
+                                BASE DOCUMENTAL
                             </span>
 
-                            <h2>Artículos disponibles</h2>
+                            <h2>Catálogo de artículos</h2>
 
                             <p id="contadorResultados">
                                 Cargando artículos...
@@ -255,13 +358,45 @@
                         </div>
 
                         <span class="indicador-catalogo">
-                            CATÁLOGO OFICIAL
+                            ● CATÁLOGO OFICIAL
                         </span>
 
                     </div>
 
 
-                    <!-- TARJETAS GENERADAS POR JAVASCRIPT -->
+                    <section class="zona-filtros">
+
+                        <div class="filtro-grupo">
+
+                            <span class="filtro-icono">▽</span>
+
+                            <label for="filtroCategoria">
+                                Categoría
+                            </label>
+
+                            <select id="filtroCategoria">
+                                <option value="todas">Todas las categorías</option>
+                            </select>
+
+                        </div>
+
+                        <span class="filtros-separador"></span>
+
+                        <label class="filtro-inactivos">
+                            <input type="checkbox" id="mostrarInactivos">
+                            Mostrar artículos inactivos
+                        </label>
+
+                        <button
+                            type="button"
+                            class="boton-limpiar"
+                            id="limpiarFiltros"
+                        >
+                            ↻ Limpiar filtros
+                        </button>
+
+                    </section>
+
 
                     <div id="listaArticulos" class="lista-articulos">
 
@@ -271,8 +406,6 @@
 
                     </div>
 
-
-                    <!-- SIN RESULTADOS -->
 
                     <div id="mensajeSinResultados" class="sin-resultados" hidden>
 
@@ -289,10 +422,6 @@
             </main>
 
 
-            <!-- ========================================= -->
-            <!-- PIE DE PÁGINA                             -->
-            <!-- ========================================= -->
-
             <footer class="pie">
 
                 <div class="pie-marca">
@@ -301,17 +430,13 @@
                 </div>
 
                 <span class="pie-descripcion">
-                    Documentación oficial del servidor
+                    Centro oficial de documentación
                 </span>
 
                 <div class="pie-enlaces">
-                    <span>♜ &nbsp; Normativa vigente</span>
-                    <span>◈ &nbsp; Salamanca RP</span>
+                    <span>DOCUMENTACIÓN VIGENTE</span>
+                    <span>© 2026 SALAMANCA RP</span>
                 </div>
-
-                <span class="pie-copyright">
-                    © 2026
-                </span>
 
             </footer>
 
