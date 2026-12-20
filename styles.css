@@ -53,18 +53,13 @@ html {
 
 body {
     min-height: 100vh;
+
     background:
-        radial-gradient(
-            ellipse at 80% 10%,
-            rgba(212,175,55,.045),
-            transparent 35%
+        linear-gradient(
+            rgba(10, 12, 16, 0.88),
+            rgba(10, 12, 16, 0.94)
         ),
-        radial-gradient(
-            ellipse at 10% 80%,
-            rgba(255,255,255,.025),
-            transparent 35%
-        ),
-        var(--fondo);
+        url("./imagenes/fondo.jpg") center center / cover no-repeat fixed;
 
     color: var(--texto);
     font-family: "DM Sans", sans-serif;
