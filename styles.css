@@ -1528,3 +1528,480 @@ select:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ======================================================
+   SALAMANCA RP
+   DISEÑO VISUAL 4.0
+====================================================== */
+
+/* BUSCADOR INTELIGENTE */
+
+.buscador-superior {
+    position: relative;
+}
+
+.resultados-busqueda {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 300;
+
+    max-height: 430px;
+    overflow-y: auto;
+
+    padding: 8px;
+
+    background: #171b23;
+    border: 1px solid #665222;
+    border-radius: 12px;
+
+    box-shadow: 0 18px 50px #000000a6;
+
+    animation: desplegarBusqueda .2s ease;
+}
+
+.resultados-busqueda[hidden] {
+    display: none;
+}
+
+.busqueda-titulo {
+    padding: 9px 10px;
+
+    color: var(--dorado);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.resultado-busqueda {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px;
+
+    color: white;
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    text-align: left;
+    transition: var(--transicion);
+}
+
+.resultado-busqueda:hover,
+.resultado-busqueda:focus-visible {
+    background: #292317;
+    border-color: #80621e;
+}
+
+.resultado-busqueda-icono {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dorado-claro);
+    background: #d4af3718;
+    border: 1px solid #d4af3735;
+    border-radius: 9px;
+
+    font-size: 16px;
+}
+
+.resultado-busqueda-informacion {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.resultado-busqueda-informacion strong {
+    overflow: hidden;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.resultado-busqueda-informacion small {
+    color: var(--texto-secundario);
+    font-size: 9px;
+}
+
+.resultado-busqueda-flecha {
+    margin-left: auto;
+    color: var(--dorado);
+}
+
+.busqueda-sin-resultados {
+    padding: 17px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+    text-align: center;
+}
+
+/* NUEVAS TARJETAS */
+
+.articulo {
+    position: relative;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #171b23;
+    border: 1px solid #303642;
+    border-radius: 13px;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.articulo:hover {
+    transform: translateY(-5px);
+    border-color: var(--dorado-oscuro);
+
+    box-shadow:
+        0 16px 35px #00000050,
+        0 0 20px #d4af370b;
+}
+
+.articulo-inactivo {
+    border-color: #65343b;
+}
+
+/* CABECERA DECORATIVA */
+
+.articulo-visual {
+    position: relative;
+    min-height: 112px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 19px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 85% 50%, #d4af372c, transparent 35%),
+        linear-gradient(120deg, #242a35, #171b23);
+
+    border-bottom: 1px solid #ffffff0d;
+}
+
+.articulo-visual::before {
+    content: "";
+
+    position: absolute;
+    top: -55px;
+    right: -25px;
+
+    width: 170px;
+    height: 170px;
+
+    border: 1px solid #d4af3725;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 20px #d4af3708,
+        0 0 0 42px #d4af3705;
+}
+
+.articulo-visual::after {
+    content: "";
+
+    position: absolute;
+    inset: auto 0 0;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--dorado),
+        transparent
+    );
+
+    opacity: .65;
+}
+
+.articulo-visual-icono {
+    position: relative;
+    z-index: 1;
+
+    width: 53px;
+    height: 53px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dorado-claro);
+    background: #0c0e1270;
+
+    border: 1px solid #d4af3750;
+    border-radius: 13px;
+
+    font-size: 26px;
+
+    box-shadow: 0 5px 20px #00000030;
+}
+
+.articulo-visual-informacion {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.articulo-visual-informacion small {
+    color: #b6a16c;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.articulo-visual-informacion strong {
+    color: #ffffffb5;
+    font-family: "Manrope", sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* IDENTIDAD POR CATEGORÍA */
+
+.articulo[data-categoria="trafico"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #4386c747, transparent 35%),
+        linear-gradient(120deg, #182a3a, #171b23);
+}
+
+.articulo[data-categoria="orden-publico"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #467c5b47, transparent 35%),
+        linear-gradient(120deg, #1b3028, #171b23);
+}
+
+.articulo[data-categoria="robos-y-asaltos"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #a34a4a47, transparent 35%),
+        linear-gradient(120deg, #352022, #171b23);
+}
+
+.articulo[data-categoria="integridad-personal"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #a15b7047, transparent 35%),
+        linear-gradient(120deg, #35212b, #171b23);
+}
+
+.articulo[data-categoria="armas-y-objetos"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #8d744247, transparent 35%),
+        linear-gradient(120deg, #302a20, #171b23);
+}
+
+.articulo[data-categoria="divisas-y-patrimonio"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #b59a3d47, transparent 35%),
+        linear-gradient(120deg, #35301d, #171b23);
+}
+
+.articulo[data-categoria="salud-publica"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #478e9a47, transparent 35%),
+        linear-gradient(120deg, #1d3036, #171b23);
+}
+
+.articulo[data-categoria="documentacion-y-licencias"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #7563a847, transparent 35%),
+        linear-gradient(120deg, #29243b, #171b23);
+}
+
+.articulo[data-categoria="administracion-y-autoridad"] .articulo-visual {
+    background:
+        radial-gradient(circle at 85% 45%, #a58a4a47, transparent 35%),
+        linear-gradient(120deg, #302b20, #171b23);
+}
+
+/* CONTENIDO DE TARJETA */
+
+.articulo-contenido {
+    padding: 17px;
+}
+
+.articulo-cabecera {
+    margin-bottom: 12px;
+}
+
+.articulo-codigo {
+    box-shadow: 0 3px 12px #d4af3720;
+}
+
+.articulo h3 {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.articulo-descripcion {
+    min-height: 48px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.articulo-categoria {
+    margin-top: 13px;
+}
+
+/* SANCIONES */
+
+.articulo-sanciones {
+    margin-top: 17px;
+}
+
+.sancion-elemento {
+    position: relative;
+    overflow: hidden;
+}
+
+.sancion-elemento::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: var(--dorado);
+    opacity: .45;
+}
+
+.sancion-elemento:hover::before {
+    opacity: 1;
+}
+
+.sancion-etiqueta {
+    font-size: 8px;
+    letter-spacing: .3px;
+}
+
+.sancion-valor {
+    font-size: 12px;
+}
+
+/* BOTÓN DE CONSULTA */
+
+.articulo-acciones {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 15px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--borde);
+}
+
+.articulo-consultar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 11px;
+
+    color: var(--dorado-claro);
+    background: #d4af3710;
+
+    border: 1px solid #665222;
+    border-radius: 6px;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    transition: var(--transicion);
+}
+
+.articulo-consultar:hover {
+    color: #111;
+    background: var(--dorado);
+}
+
+/* ARTÍCULO SELECCIONADO */
+
+.articulo.destacado {
+    border-color: var(--dorado-claro);
+
+    box-shadow:
+        0 0 0 2px #d4af3740,
+        0 0 35px #d4af3725;
+
+    animation: destacarArticulo 1.8s ease;
+}
+
+@keyframes destacarArticulo {
+    0% {
+        box-shadow: 0 0 0 0 #d4af3780;
+    }
+
+    45% {
+        box-shadow: 0 0 0 7px #d4af3725;
+    }
+
+    100% {
+        box-shadow: 0 0 0 2px #d4af3740;
+    }
+}
+
+@keyframes desplegarBusqueda {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MÓVILES */
+
+@media (max-width: 760px) {
+
+    .resultados-busqueda {
+        max-height: 350px;
+    }
+
+    .articulo-visual {
+        min-height: 95px;
+    }
+
+    .articulo-visual-icono {
+        width: 45px;
+        height: 45px;
+        font-size: 21px;
+    }
+
+    .articulo-contenido {
+        padding: 14px;
+    }
+
+}
