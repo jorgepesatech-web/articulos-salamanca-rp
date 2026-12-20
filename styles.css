@@ -54,12 +54,18 @@ html {
 body {
     min-height: 100vh;
 
-    background:
+    background-color: #101216;
+    background-image:
         linear-gradient(
-            rgba(10, 12, 16, 0.88),
-            rgba(10, 12, 16, 0.94)
+            rgba(10, 12, 16, 0.48),
+            rgba(10, 12, 16, 0.65)
         ),
-        url("./imagenes/fondo.jpg") center center / cover no-repeat fixed;
+        url("./imagenes/fondo.jpg");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 
     color: var(--texto);
     font-family: "DM Sans", sans-serif;
