@@ -1,0 +1,83 @@
+{
+    "categoriaTickets": "1501239823971778721",
+
+    "fundacion": {
+        "emoji": "🏛️",
+        "nombre": "fundacion"
+    },
+
+    "creador_contenido": {
+        "nombre": "Creador de Contenido",
+        "emoji": "🎥"
+    },
+
+    "dudas": {
+        "emoji": "❓",
+        "nombre": "dudas"
+    },
+
+    "reportar_usuario": {
+        "emoji": "☎️",
+        "nombre": "reportar-usuario"
+    },
+
+    "reportar_staff": {
+        "emoji": "🛡️",
+        "nombre": "reportar-staff"
+    },
+
+    "bug": {
+        "emoji": "🐛",
+        "nombre": "bug"
+    },
+
+    "alianza": {
+        "emoji": "🤝",
+        "nombre": "alianza"
+    },
+
+    "apelacion": {
+        "emoji": "⚖️",
+        "nombre": "apelacion"
+    },
+
+    "reclamacion": {
+        "emoji": "📋",
+        "nombre": "reclamacion"
+    },
+
+    "ck": {
+        "emoji": "🖤",
+        "nombre": "ck"
+    },
+
+    "otros": {
+        "emoji": "📌",
+        "nombre": "otros"
+    },
+
+    "facciones_legales": {
+        "emoji": "👮",
+        "nombre": "facciones-legales"
+    },
+
+    "facciones_ilegales": {
+        "emoji": "🤵",
+        "nombre": "facciones-ilegales"
+    },
+
+    "empresas": {
+        "emoji": "🏢",
+        "nombre": "empresas"
+    },
+
+    "eventos": {
+        "emoji": "🎉",
+        "nombre": "eventos"
+    },
+
+    "diseño": {
+        "emoji": "🎨",
+        "nombre": "diseño"
+    }
+}
