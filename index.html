@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#111318">
-    <meta name="description" content="Catálogo de artículos y sanciones de Salamanca RP.">
+    <meta name="theme-color" content="#101216">
+    <meta name="description" content="Centro oficial de documentación y artículos de Salamanca RP.">
 
-    <title>Artículos | Salamanca RP</title>
+    <title>Centro de Documentación | Salamanca RP</title>
 
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
@@ -16,129 +16,308 @@
 
 <body>
 
-    <header class="cabecera">
-        <div class="contenedor cabecera-contenido">
+    <div class="aplicacion">
 
-            <a href="./index.html" class="marca">
-                <span class="marca-icono">SRP</span>
+        <!-- ========================================= -->
+        <!-- MENÚ LATERAL                              -->
+        <!-- ========================================= -->
 
-                <span class="marca-texto">
-                    <strong>SALAMANCA RP</strong>
-                    <small>DOCUMENTACIÓN OFICIAL</small>
-                </span>
-            </a>
+        <aside class="menu-lateral">
 
-            <span class="estado-web">
-                CATÁLOGO DE ARTÍCULOS
-            </span>
+            <div class="menu-marca">
 
-        </div>
-    </header>
-
-    <main class="contenedor">
-
-        <section class="presentacion">
-
-            <span class="etiqueta">
-                DOCUMENTACIÓN · SALAMANCA RP
-            </span>
-
-            <h1>
-                Código de <span>Artículos</span>
-            </h1>
-
-            <p>
-                Consulta los artículos, infracciones y sanciones
-                establecidos en la normativa de Salamanca RP.
-            </p>
-
-        </section>
-
-        <section class="buscador-seccion">
-
-            <label for="buscador">BUSCAR ARTÍCULO</label>
-
-            <input
-                type="search"
-                id="buscador"
-                placeholder="Buscar por código, nombre o descripción..."
-                autocomplete="off"
-            >
-
-            <div class="filtros">
-
-                <div class="filtro-grupo">
-
-                    <label for="filtroCategoria">CATEGORÍA</label>
-
-                    <select id="filtroCategoria">
-                        <option value="todas">Todas las categorías</option>
-                    </select>
-
+                <div class="marca-escudo">
+                    SRP
                 </div>
 
-                <label class="filtro-inactivos">
-                    <input type="checkbox" id="mostrarInactivos">
-                    Mostrar artículos inactivos
-                </label>
+                <div class="marca-informacion">
+                    <strong>SALAMANCA RP</strong>
+                    <span>DOCUMENTACIÓN OFICIAL</span>
+                </div>
 
             </div>
 
-        </section>
+            <nav class="navegacion">
 
-        <section class="resultados-seccion">
+                <span class="navegacion-titulo">GENERAL</span>
 
-            <div class="resultados-cabecera">
+                <a href="#" class="navegacion-enlace activo">
+                    <span class="navegacion-icono">⌂</span>
+                    Inicio
+                </a>
+
+                <a href="#listaArticulos" class="navegacion-enlace">
+                    <span class="navegacion-icono">▤</span>
+                    Todos los artículos
+                </a>
+
+                <div class="navegacion-separador"></div>
+
+                <span class="navegacion-titulo">CATEGORÍAS</span>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Tráfico">
+                    <span class="navegacion-icono">▣</span>
+                    Tráfico
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Orden Público">
+                    <span class="navegacion-icono">♜</span>
+                    Orden Público
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Robos y Asaltos">
+                    <span class="navegacion-icono">◈</span>
+                    Robos y Asaltos
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Integridad Personal">
+                    <span class="navegacion-icono">♙</span>
+                    Integridad Personal
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Armas y Objetos">
+                    <span class="navegacion-icono">⚒</span>
+                    Armas y Objetos
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Divisas y Patrimonio">
+                    <span class="navegacion-icono">▤</span>
+                    Divisas y Patrimonio
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Salud Pública">
+                    <span class="navegacion-icono">✚</span>
+                    Salud Pública
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Documentación y Licencias">
+                    <span class="navegacion-icono">▣</span>
+                    Documentación y Licencias
+                </button>
+
+                <button class="navegacion-enlace categoria-enlace" data-categoria="Administración y Autoridad">
+                    <span class="navegacion-icono">♜</span>
+                    Administración y Autoridad
+                </button>
+
+            </nav>
+
+            <div class="menu-estadisticas">
+
+                <span class="estadisticas-icono">ⓘ</span>
 
                 <div>
-                    <h2>Artículos disponibles</h2>
-                    <p id="contadorResultados">Cargando artículos...</p>
+                    <small>TOTAL DE ARTÍCULOS</small>
+                    <strong>241</strong>
                 </div>
 
-                <span class="indicador-catalogo">CATÁLOGO</span>
-
             </div>
 
-            <div id="listaArticulos" class="lista-articulos">
-
-                <p class="mensaje-carga">
-                    Cargando catálogo de artículos...
-                </p>
-
+            <div class="menu-pie">
+                SALAMANCA RP · 2026
             </div>
 
-            <div id="mensajeSinResultados" class="sin-resultados" hidden>
+        </aside>
 
-                <h3>No se han encontrado artículos</h3>
 
-                <p>
-                    Prueba con otro término de búsqueda o categoría.
-                </p>
+        <!-- ========================================= -->
+        <!-- CONTENIDO PRINCIPAL                       -->
+        <!-- ========================================= -->
 
-            </div>
+        <div class="contenido-principal">
 
-        </section>
+            <!-- BARRA SUPERIOR -->
 
-    </main>
+            <header class="barra-superior">
 
-    <footer class="pie">
+                <div class="buscador-superior">
 
-        <div class="contenedor pie-contenido">
+                    <span class="buscador-icono">⌕</span>
 
-            <strong>SALAMANCA RP</strong>
+                    <input
+                        type="search"
+                        id="buscador"
+                        placeholder="Buscar artículo por código, nombre o descripción..."
+                        autocomplete="off"
+                    >
 
-            <span>
-                Documentación de artículos · Uso interno del servidor
-            </span>
+                    <span class="buscador-atajo">SALAMANCA RP</span>
 
-            <span>
-                © 2026 Salamanca RP
-            </span>
+                </div>
+
+                <div class="barra-derecha">
+
+                    <span class="barra-separador"></span>
+
+                    <div class="identidad-servidor">
+                        <span class="identidad-icono">SRP</span>
+
+                        <div>
+                            <strong>Salamanca RP</strong>
+                            <small>Comunidad oficial</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO -->
+
+            <main class="contenido">
+
+                <!-- PORTADA -->
+
+                <section class="portada">
+
+                    <div class="portada-contenido">
+
+                        <span class="portada-etiqueta">
+                            CENTRO DE DOCUMENTACIÓN
+                        </span>
+
+                        <h1>
+                            Código de <span>Artículos</span>
+                        </h1>
+
+                        <p>
+                            Consulta toda la normativa, infracciones y sanciones
+                            de Salamanca RP desde un único lugar.
+                        </p>
+
+                        <a href="#listaArticulos" class="portada-boton">
+                            ▤ &nbsp; Acceder a todos los artículos
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="portada-decoracion">
+                        SALAMANCA
+                    </div>
+
+                </section>
+
+
+                <!-- FILTROS -->
+
+                <section class="zona-filtros">
+
+                    <div class="filtro-grupo">
+
+                        <span class="filtro-icono">▽</span>
+
+                        <label for="filtroCategoria">
+                            Categoría:
+                        </label>
+
+                        <select id="filtroCategoria">
+                            <option value="todas">Todas las categorías</option>
+                        </select>
+
+                    </div>
+
+                    <span class="filtros-separador"></span>
+
+                    <label class="filtro-inactivos">
+                        <input type="checkbox" id="mostrarInactivos">
+                        Mostrar artículos inactivos
+                    </label>
+
+                    <button
+                        type="button"
+                        class="boton-limpiar"
+                        id="limpiarFiltros"
+                    >
+                        ↻ &nbsp; Limpiar filtros
+                    </button>
+
+                </section>
+
+
+                <!-- RESULTADOS -->
+
+                <section class="resultados-seccion" id="listaCatalogo">
+
+                    <div class="resultados-cabecera">
+
+                        <div>
+                            <span class="resultados-etiqueta">
+                                DOCUMENTACIÓN
+                            </span>
+
+                            <h2>Artículos disponibles</h2>
+
+                            <p id="contadorResultados">
+                                Cargando artículos...
+                            </p>
+                        </div>
+
+                        <span class="indicador-catalogo">
+                            CATÁLOGO OFICIAL
+                        </span>
+
+                    </div>
+
+
+                    <!-- TARJETAS GENERADAS POR JAVASCRIPT -->
+
+                    <div id="listaArticulos" class="lista-articulos">
+
+                        <p class="mensaje-carga">
+                            Cargando catálogo de artículos...
+                        </p>
+
+                    </div>
+
+
+                    <!-- SIN RESULTADOS -->
+
+                    <div id="mensajeSinResultados" class="sin-resultados" hidden>
+
+                        <h3>No se han encontrado artículos</h3>
+
+                        <p>
+                            Prueba con otro término de búsqueda o categoría.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+
+            <!-- ========================================= -->
+            <!-- PIE DE PÁGINA                             -->
+            <!-- ========================================= -->
+
+            <footer class="pie">
+
+                <div class="pie-marca">
+                    <strong>SRP</strong>
+                    <span>SALAMANCA RP</span>
+                </div>
+
+                <span class="pie-descripcion">
+                    Documentación oficial del servidor
+                </span>
+
+                <div class="pie-enlaces">
+                    <span>♜ &nbsp; Normativa vigente</span>
+                    <span>◈ &nbsp; Salamanca RP</span>
+                </div>
+
+                <span class="pie-copyright">
+                    © 2026
+                </span>
+
+            </footer>
 
         </div>
 
-    </footer>
+    </div>
 
 </body>
-
 </html>
