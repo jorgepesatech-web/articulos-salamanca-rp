@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111318">
+    <meta name="description" content="Catálogo de artículos y sanciones de Salamanca RP.">
+
+    <title>Artículos | Salamanca RP</title>
+
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <div class="contenedor cabecera-contenido">
+
+            <a href="./index.html" class="marca">
+                <span class="marca-icono">SRP</span>
+
+                <span class="marca-texto">
+                    <strong>SALAMANCA RP</strong>
+                    <small>DOCUMENTACIÓN OFICIAL</small>
+                </span>
+            </a>
+
+            <span class="estado-web">
+                CATÁLOGO DE ARTÍCULOS
+            </span>
+
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="presentacion">
+
+            <span class="etiqueta">
+                DOCUMENTACIÓN · SALAMANCA RP
+            </span>
+
+            <h1>
+                Código de <span>Artículos</span>
+            </h1>
+
+            <p>
+                Consulta los artículos, infracciones y sanciones
+                establecidos en la normativa de Salamanca RP.
+            </p>
+
+        </section>
+
+        <section class="buscador-seccion">
+
+            <label for="buscador">BUSCAR ARTÍCULO</label>
+
+            <input
+                type="search"
+                id="buscador"
+                placeholder="Buscar por código, nombre o descripción..."
+                autocomplete="off"
+            >
+
+            <div class="filtros">
+
+                <div class="filtro-grupo">
+
+                    <label for="filtroCategoria">CATEGORÍA</label>
+
+                    <select id="filtroCategoria">
+                        <option value="todas">Todas las categorías</option>
+                    </select>
+
+                </div>
+
+                <label class="filtro-inactivos">
+                    <input type="checkbox" id="mostrarInactivos">
+                    Mostrar artículos inactivos
+                </label>
+
+            </div>
+
+        </section>
+
+        <section class="resultados-seccion">
+
+            <div class="resultados-cabecera">
+
+                <div>
+                    <h2>Artículos disponibles</h2>
+                    <p id="contadorResultados">Cargando artículos...</p>
+                </div>
+
+                <span class="indicador-catalogo">CATÁLOGO</span>
+
+            </div>
+
+            <div id="listaArticulos" class="lista-articulos">
+
+                <p class="mensaje-carga">
+                    Cargando catálogo de artículos...
+                </p>
+
+            </div>
+
+            <div id="mensajeSinResultados" class="sin-resultados" hidden>
+
+                <h3>No se han encontrado artículos</h3>
+
+                <p>
+                    Prueba con otro término de búsqueda o categoría.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie">
+
+        <div class="contenedor pie-contenido">
+
+            <strong>SALAMANCA RP</strong>
+
+            <span>
+                Documentación de artículos · Uso interno del servidor
+            </span>
+
+            <span>
+                © 2026 Salamanca RP
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
