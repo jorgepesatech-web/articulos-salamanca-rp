@@ -1,7 +1,7 @@
 // ======================================================
 // SALAMANCA RP
 // CENTRO OFICIAL DE DOCUMENTACIÓN
-// CATÁLOGO DE ARTÍCULOS 3.0
+// CATÁLOGO DE ARTÍCULOS 4.0
 // ======================================================
 
 
@@ -17,6 +17,7 @@ const listaArticulos = document.getElementById("listaArticulos");
 const contadorResultados = document.getElementById("contadorResultados");
 const mensajeSinResultados = document.getElementById("mensajeSinResultados");
 const limpiarFiltros = document.getElementById("limpiarFiltros");
+const resultadosBusqueda = document.getElementById("resultadosBusqueda");
 
 const botonesCategorias = document.querySelectorAll(".categoria-enlace");
 
@@ -46,6 +47,71 @@ const tarjetasIndicadores = document.querySelectorAll(
 // ======================================================
 
 let articulos = [];
+let resultadosActuales = [];
+let indiceResultadoSeleccionado = -1;
+
+
+// ======================================================
+// CONFIGURACIÓN VISUAL DE CATEGORÍAS
+// ======================================================
+
+const configuracionCategorias = {
+
+    "Tráfico": {
+        icono: "▣",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-trafico"
+    },
+
+    "Orden Público": {
+        icono: "♜",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-orden-publico"
+    },
+
+    "Robos y Asaltos": {
+        icono: "◈",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-robos"
+    },
+
+    "Integridad Personal": {
+        icono: "♙",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-integridad"
+    },
+
+    "Armas y Objetos": {
+        icono: "⚒",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-armas"
+    },
+
+    "Divisas y Patrimonio": {
+        icono: "▤",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-divisas"
+    },
+
+    "Salud Pública": {
+        icono: "✚",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-salud"
+    },
+
+    "Documentación y Licencias": {
+        icono: "▣",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-documentacion"
+    },
+
+    "Administración y Autoridad": {
+        icono: "♜",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-administracion"
+    }
+
+};
 
 
 // ======================================================
@@ -95,7 +161,6 @@ async function cargarArticulos() {
         listaArticulos.replaceChildren();
 
         const mensaje = document.createElement("div");
-
         mensaje.className = "mensaje-carga";
 
         const titulo = document.createElement("h3");
@@ -168,15 +233,11 @@ function actualizarEstadisticas() {
 
     const activos = articulos.filter(estaActivo).length;
 
-    const inactivos = total - activos;
-
     const categorias = new Set(
         articulos
             .map(articulo => articulo.categoria)
             .filter(Boolean)
     ).size;
-
-    // Indicadores del panel.
 
     const valores = [
         total,
@@ -189,12 +250,14 @@ function actualizarEstadisticas() {
         const valor = tarjeta.querySelector(".indicador-valor");
 
         if (valor && valores[indice] !== undefined) {
-            valor.textContent = String(valores[indice]).padStart(2, "0");
+
+            valor.textContent = indice === 2
+                ? String(valores[indice])
+                : String(valores[indice]).padStart(2, "0");
+
         }
 
     });
-
-    // Descripciones de los indicadores.
 
     const descripciones = [
         "Artículos registrados",
@@ -214,11 +277,9 @@ function actualizarEstadisticas() {
 
     });
 
-    // Guardar estadísticas para posibles ampliaciones.
-
     document.documentElement.dataset.totalArticulos = total;
     document.documentElement.dataset.articulosActivos = activos;
-    document.documentElement.dataset.articulosInactivos = inactivos;
+    document.documentElement.dataset.articulosInactivos = total - activos;
     document.documentElement.dataset.totalCategorias = categorias;
 
 }
@@ -326,9 +387,11 @@ function formatearCantidad(valor, unidad = "") {
     }
 
     if (typeof valor === "number") {
+
         return valor === 0
             ? "No"
             : `${valor}${unidad}`;
+
     }
 
     if (typeof valor === "boolean") {
@@ -396,39 +459,34 @@ function crearDatoSancion(titulo, valor) {
 
     elemento.className = "sancion-elemento";
 
-    elemento.style.cssText = `
-        min-width: 0;
-        padding: 10px;
-        background: #15191f;
-        border: 1px solid #343944;
-        border-radius: 7px;
-    `;
-
     const etiqueta = document.createElement("span");
 
-    etiqueta.style.cssText = `
-        display: block;
-        color: #a0a5b0;
-        font-size: 9px;
-        margin-bottom: 4px;
-    `;
-
+    etiqueta.className = "sancion-etiqueta";
     etiqueta.textContent = titulo;
 
     const contenido = document.createElement("strong");
 
-    contenido.style.cssText = `
-        display: block;
-        color: #f0cf70;
-        font-size: 11px;
-        overflow-wrap: anywhere;
-    `;
-
+    contenido.className = "sancion-valor";
     contenido.textContent = valor;
 
     elemento.append(etiqueta, contenido);
 
     return elemento;
+
+}
+
+
+// ======================================================
+// OBTENER CONFIGURACIÓN DE CATEGORÍA
+// ======================================================
+
+function obtenerConfiguracionCategoria(categoria) {
+
+    return configuracionCategorias[categoria] || {
+        icono: "▤",
+        imagen: "./imagenes/portada.png",
+        clase: "categoria-general"
+    };
 
 }
 
@@ -441,16 +499,38 @@ function crearTarjeta(articulo) {
 
     const activo = estaActivo(articulo);
 
+    const configuracion = obtenerConfiguracionCategoria(
+        articulo.categoria
+    );
+
     const tarjeta = document.createElement("article");
 
     tarjeta.className = "articulo";
 
+    if (!activo) {
+        tarjeta.classList.add("articulo-inactivo");
+    }
 
-    // CABECERA
+    tarjeta.dataset.codigo = articulo.codigo || "";
+    tarjeta.dataset.categoria = articulo.categoria || "";
 
-    const cabecera = document.createElement("div");
 
-    cabecera.className = "articulo-cabecera";
+    // ==================================================
+    // PARTE VISUAL
+    // ==================================================
+
+    const visual = document.createElement("div");
+
+    visual.className = `articulo-visual ${configuracion.clase}`;
+
+    visual.style.backgroundImage = `
+        linear-gradient(
+            90deg,
+            rgba(9,11,15,.94),
+            rgba(9,11,15,.35)
+        ),
+        url("${configuracion.imagen}")
+    `;
 
 
     // CÓDIGO
@@ -458,7 +538,6 @@ function crearTarjeta(articulo) {
     const codigo = document.createElement("span");
 
     codigo.className = "articulo-codigo";
-
     codigo.textContent = articulo.codigo || "SIN CÓDIGO";
 
 
@@ -466,17 +545,26 @@ function crearTarjeta(articulo) {
 
     const estado = document.createElement("span");
 
-    estado.className =
-        `articulo-estado ${activo ? "activo" : "inactivo"}`;
-
+    estado.className = `articulo-estado ${activo ? "activo" : "inactivo"}`;
     estado.textContent = activo ? "ACTIVO" : "INACTIVO";
 
-    cabecera.append(codigo, estado);
+    visual.append(codigo, estado);
+
+
+    // ==================================================
+    // CONTENIDO
+    // ==================================================
+
+    const contenido = document.createElement("div");
+
+    contenido.className = "articulo-contenido";
 
 
     // NOMBRE
 
     const nombre = document.createElement("h3");
+
+    nombre.className = "articulo-nombre";
 
     nombre.textContent =
         articulo.nombre || "Artículo sin nombre";
@@ -499,24 +587,17 @@ function crearTarjeta(articulo) {
     categoria.className = "articulo-categoria";
 
     categoria.textContent =
-        articulo.categoria || "Sin categoría";
+        `${configuracion.icono} ${articulo.categoria || "Sin categoría"}`;
 
 
+    // ==================================================
     // SANCIONES
+    // ==================================================
 
     const sanciones = document.createElement("div");
 
     sanciones.className = "articulo-sanciones";
 
-    sanciones.style.cssText = `
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-        margin-top: 15px;
-    `;
-
-
-    // DATOS
 
     const datos = [
 
@@ -558,8 +639,6 @@ function crearTarjeta(articulo) {
     ];
 
 
-    // GENERAR DATOS
-
     datos.forEach(([titulo, valor]) => {
 
         sanciones.appendChild(
@@ -569,14 +648,25 @@ function crearTarjeta(articulo) {
     });
 
 
-    // MONTAR TARJETA
+    // ==================================================
+    // MONTAR CONTENIDO
+    // ==================================================
 
-    tarjeta.append(
-        cabecera,
+    contenido.append(
         nombre,
         descripcion,
         categoria,
         sanciones
+    );
+
+
+    // ==================================================
+    // MONTAR TARJETA
+    // ==================================================
+
+    tarjeta.append(
+        visual,
+        contenido
     );
 
     return tarjeta;
@@ -673,6 +763,8 @@ function seleccionarCategoria(categoria) {
 
     buscador.value = "";
 
+    ocultarResultadosBusqueda();
+
     actualizarCategoriaActiva();
 
     mostrarResultados();
@@ -698,9 +790,239 @@ function restablecerFiltros() {
 
     mostrarInactivos.checked = false;
 
+    ocultarResultadosBusqueda();
+
     actualizarCategoriaActiva();
 
     mostrarResultados();
+
+}
+
+
+// ======================================================
+// OCULTAR RESULTADOS DE BÚSQUEDA
+// ======================================================
+
+function ocultarResultadosBusqueda() {
+
+    if (!resultadosBusqueda) {
+        return;
+    }
+
+    resultadosBusqueda.hidden = true;
+
+    resultadosBusqueda.replaceChildren();
+
+    resultadosActuales = [];
+
+    indiceResultadoSeleccionado = -1;
+
+}
+
+
+// ======================================================
+// CREAR RESULTADO DEL BUSCADOR
+// ======================================================
+
+function crearResultadoBusqueda(articulo, indice) {
+
+    const boton = document.createElement("button");
+
+    boton.type = "button";
+    boton.className = "resultado-busqueda";
+    boton.setAttribute("role", "option");
+
+    boton.addEventListener("mouseenter", () => {
+
+        indiceResultadoSeleccionado = indice;
+
+        actualizarSeleccionBusqueda();
+
+    });
+
+    boton.addEventListener("click", () => {
+
+        seleccionarArticulo(articulo);
+
+    });
+
+
+    const nombre = document.createElement("strong");
+
+    nombre.textContent =
+        articulo.nombre || "Artículo sin nombre";
+
+
+    const codigo = document.createElement("small");
+
+    codigo.textContent =
+        articulo.codigo || "SIN CÓDIGO";
+
+
+    const categoria = document.createElement("span");
+
+    categoria.textContent =
+        articulo.categoria || "Sin categoría";
+
+
+    boton.append(
+        nombre,
+        codigo,
+        categoria
+    );
+
+    return boton;
+
+}
+
+
+// ======================================================
+// ACTUALIZAR SELECCIÓN DEL BUSCADOR
+// ======================================================
+
+function actualizarSeleccionBusqueda() {
+
+    if (!resultadosBusqueda) {
+        return;
+    }
+
+    const botones = resultadosBusqueda.querySelectorAll(
+        ".resultado-busqueda"
+    );
+
+    botones.forEach((boton, indice) => {
+
+        const seleccionado =
+            indice === indiceResultadoSeleccionado;
+
+        boton.setAttribute(
+            "aria-selected",
+            String(seleccionado)
+        );
+
+        if (seleccionado) {
+            boton.scrollIntoView({
+                block: "nearest"
+            });
+        }
+
+    });
+
+}
+
+
+// ======================================================
+// MOSTRAR SUGERENCIAS
+// ======================================================
+
+function mostrarResultadosBusqueda() {
+
+    if (!resultadosBusqueda) {
+        return;
+    }
+
+    const busqueda = normalizarTexto(buscador.value);
+
+    if (busqueda.length < 2) {
+
+        ocultarResultadosBusqueda();
+
+        return;
+
+    }
+
+    resultadosActuales = articulos
+        .filter(articulo => {
+
+            if (!mostrarInactivos.checked && !estaActivo(articulo)) {
+                return false;
+            }
+
+            const contenido = normalizarTexto([
+
+                articulo.codigo,
+                articulo.nombre,
+                articulo.descripcion,
+                articulo.categoria
+
+            ].join(" "));
+
+            return contenido.includes(busqueda);
+
+        })
+        .slice(0, 8);
+
+    resultadosBusqueda.replaceChildren();
+
+    indiceResultadoSeleccionado = -1;
+
+    if (resultadosActuales.length === 0) {
+
+        const mensaje = document.createElement("div");
+
+        mensaje.className = "resultado-busqueda";
+
+        mensaje.textContent = "No se encontraron coincidencias.";
+
+        resultadosBusqueda.appendChild(mensaje);
+
+        resultadosBusqueda.hidden = false;
+
+        return;
+
+    }
+
+    resultadosActuales.forEach((articulo, indice) => {
+
+        resultadosBusqueda.appendChild(
+            crearResultadoBusqueda(articulo, indice)
+        );
+
+    });
+
+    resultadosBusqueda.hidden = false;
+
+}
+
+
+// ======================================================
+// SELECCIONAR ARTÍCULO DESDE EL BUSCADOR
+// ======================================================
+
+function seleccionarArticulo(articulo) {
+
+    buscador.value = articulo.codigo || articulo.nombre;
+
+    filtroCategoria.value = articulo.categoria || "todas";
+
+    ocultarResultadosBusqueda();
+
+    actualizarCategoriaActiva();
+
+    mostrarResultados();
+
+    const tarjetas = listaArticulos.querySelectorAll(".articulo");
+
+    const tarjeta = [...tarjetas].find(elemento =>
+        elemento.dataset.codigo === String(articulo.codigo || "")
+    );
+
+    if (!tarjeta) {
+        return;
+    }
+
+    tarjeta.classList.add("destacado");
+
+    tarjeta.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    setTimeout(() => {
+
+        tarjeta.classList.remove("destacado");
+
+    }, 3500);
 
 }
 
@@ -715,6 +1037,86 @@ buscador.addEventListener("input", () => {
 
     mostrarResultados();
 
+    mostrarResultadosBusqueda();
+
+});
+
+
+// ======================================================
+// TECLADO DEL BUSCADOR
+// ======================================================
+
+buscador.addEventListener("keydown", evento => {
+
+    if (!resultadosBusqueda || resultadosBusqueda.hidden) {
+        return;
+    }
+
+    if (evento.key === "ArrowDown") {
+
+        evento.preventDefault();
+
+        indiceResultadoSeleccionado = Math.min(
+            indiceResultadoSeleccionado + 1,
+            resultadosActuales.length - 1
+        );
+
+        actualizarSeleccionBusqueda();
+
+    }
+
+    if (evento.key === "ArrowUp") {
+
+        evento.preventDefault();
+
+        indiceResultadoSeleccionado = Math.max(
+            indiceResultadoSeleccionado - 1,
+            0
+        );
+
+        actualizarSeleccionBusqueda();
+
+    }
+
+    if (evento.key === "Enter") {
+
+        if (indiceResultadoSeleccionado >= 0) {
+
+            evento.preventDefault();
+
+            seleccionarArticulo(
+                resultadosActuales[indiceResultadoSeleccionado]
+            );
+
+        }
+
+    }
+
+    if (evento.key === "Escape") {
+
+        ocultarResultadosBusqueda();
+
+    }
+
+});
+
+
+// ======================================================
+// CERRAR SUGERENCIAS AL HACER CLIC FUERA
+// ======================================================
+
+document.addEventListener("click", evento => {
+
+    if (
+        resultadosBusqueda &&
+        !buscador.contains(evento.target) &&
+        !resultadosBusqueda.contains(evento.target)
+    ) {
+
+        ocultarResultadosBusqueda();
+
+    }
+
 });
 
 
@@ -728,6 +1130,8 @@ filtroCategoria.addEventListener("change", () => {
 
     mostrarResultados();
 
+    ocultarResultadosBusqueda();
+
 });
 
 
@@ -738,6 +1142,8 @@ filtroCategoria.addEventListener("change", () => {
 mostrarInactivos.addEventListener("change", () => {
 
     mostrarResultados();
+
+    mostrarResultadosBusqueda();
 
 });
 
@@ -797,11 +1203,11 @@ if (enlaceTodosArticulos) {
 
         restablecerFiltros();
 
+        enlaceTodosArticulos.classList.add("activo");
+
         if (enlaceInicio) {
             enlaceInicio.classList.remove("activo");
         }
-
-        enlaceTodosArticulos.classList.add("activo");
 
     });
 
